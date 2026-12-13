@@ -645,15 +645,13 @@ class TestRunner:
 
         Returns:
           RunStepResult: validation results.
-
-        Raises:
-          RuntimeError: if validator script or binary, or reference file does not exist.
         """
         arguments = shlex.split(validator, posix=self._is_posix)
 
         if not os.path.isfile(arguments[0]):
-            # TODO: return run result
-            raise RuntimeError(f"Missing validator: {validator:s}")
+            return resources.RunStepResult(
+                error_message=f"Missing validator: {validator:s}"
+            )
 
         if arguments[0].endswith(".py"):
             arguments = [sys.executable] + arguments
@@ -667,8 +665,9 @@ class TestRunner:
             )
 
         if not os.path.isfile(reference_file):
-            # TODO: return run result
-            raise RuntimeError(f"Missing reference file: {reference_file:s}")
+            return resources.RunStepResult(
+                error_message=f"Missing reference file: {reference_file:s}"
+            )
 
         arguments.append(reference_file)
 
