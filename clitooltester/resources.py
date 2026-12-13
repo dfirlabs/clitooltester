@@ -130,6 +130,7 @@ class RunStepResult:
         """
         if self.process_status:
             return self.process_status.returncode
+
         return 1
 
     def get_output(self):

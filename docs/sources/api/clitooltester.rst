@@ -12,10 +12,26 @@ Subpackages
 Submodules
 ----------
 
+clitooltester.gzip\_file module
+-------------------------------
+
+.. automodule:: clitooltester.gzip_file
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 clitooltester.resources module
 ------------------------------
 
 .. automodule:: clitooltester.resources
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+clitooltester.results\_log module
+---------------------------------
+
+.. automodule:: clitooltester.results_log
    :members:
    :show-inheritance:
    :undoc-members:
